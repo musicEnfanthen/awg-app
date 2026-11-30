@@ -320,8 +320,8 @@ export class RdfStoreService {
     /**
      * Private method: _toError.
      *
-     * It converts an unknown error of rdfstore into an Error with the location of the service.
-     * The original error is kept as `cause`.
+     * It converts an unknown error of rdfstore into an Error with the location of the service
+     * and the name of the original error (e.g. `SyntaxError`). The original error is kept as `cause`.
      *
      * @param {unknown} err The given error.
      * @param {string} fallbackMessage The message if the error has none.
@@ -329,7 +329,9 @@ export class RdfStoreService {
      */
     private _toError(err: unknown, fallbackMessage: string): Error {
         if (err instanceof Error) {
-            return this._error(err.message || fallbackMessage, err);
+            const error = this._error(err.message || fallbackMessage, err);
+            error.name = err.name;
+            return error;
         }
         return this._error(typeof err === 'string' ? err : fallbackMessage, err);
     }

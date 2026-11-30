@@ -281,6 +281,17 @@ describe('RdfStoreService (DONE)', () => {
             });
         });
 
+        it('... should keep the name of Error instances', async () => {
+            const error = Object.assign(new Error('Expected [1] QueryUnit'), { name: 'SyntaxError' });
+            spyOnRdfstoreImport(service, createMockRdfstore({ executeError: error }).rdfstore);
+
+            await expect(service.select(TURTLE, query)).rejects.toMatchObject({
+                name: 'SyntaxError',
+                message: '[RdfStoreService] Expected [1] QueryUnit',
+                cause: error,
+            });
+        });
+
         it('... should prefix string errors and keep them as cause', async () => {
             spyOnRdfstoreImport(
                 service,
@@ -288,6 +299,7 @@ describe('RdfStoreService (DONE)', () => {
             );
 
             await expect(service.select(TURTLE, query)).rejects.toMatchObject({
+                name: 'Error',
                 message: '[RdfStoreService] Unknown filter expression type',
                 cause: 'Unknown filter expression type',
             });
@@ -338,11 +350,12 @@ describe('RdfStoreService (DONE)', () => {
             expectSpyCall(importSpy, 1);
         });
 
-        it('... should reject with the error of a failed import and keep it as cause', async () => {
-            const error = new Error('Failed to fetch dynamically imported module');
+        it('... should reject with the error of a failed import and keep its name and the error as cause', async () => {
+            const error = new TypeError('Failed to fetch dynamically imported module');
             spyOnRdfstoreImport(service).mockRejectedValue(error);
 
             await expect(service['_loadRdfstore']()).rejects.toMatchObject({
+                name: 'TypeError',
                 message: '[RdfStoreService] Failed to fetch dynamically imported module',
                 cause: error,
             });
