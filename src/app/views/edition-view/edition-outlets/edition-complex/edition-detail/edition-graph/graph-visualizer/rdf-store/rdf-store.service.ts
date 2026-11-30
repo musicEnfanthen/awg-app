@@ -26,7 +26,7 @@ const ERROR_LOCATION = '[RdfStoreService]';
  *
  * It is the adapter to the rdfstore engine: it loads turtle data into a new in-memory store,
  * executes SPARQL queries and converts the responses into RDF/JS terms.
- * It is the only place that knows the rdfstore API (its promise API) and response formats.
+ * It is the only place that knows the rdfstore (promise) API and response formats.
  * The rdfstore module is imported on first use, so it is a separate lazy chunk.
  */
 @Service()
@@ -298,8 +298,9 @@ export class RdfStoreService {
     /**
      * Private method: _toError.
      *
-     * It converts an unknown error of rdfstore into an Error with the location of the service
+     * It converts an error of rdfstore or of its import into an Error with the location of the service
      * and the name of the original error (e.g. `SyntaxError`). The original error is kept as `cause`.
+     * rdfstore rejects with Errors only; other values (string or none) can come from the import.
      *
      * @param {unknown} err The given error.
      * @param {string} fallbackMessage The message if the error has none.

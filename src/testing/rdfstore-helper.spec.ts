@@ -98,6 +98,13 @@ describe('rdfstore-helper', () => {
             });
         });
 
+        it('... should require the `bnodeId` of a blank node', () => {
+            // @ts-expect-error -- rdfstore always sets the bnodeId of blank nodes
+            const rdfStoreNode = createRdfStoreNode('BlankNode', '_:1');
+
+            expectToBe(rdfStoreNode.nominalValue, '_:1');
+        });
+
         it('... should add the given extra properties', () => {
             const rdfStoreNode = createRdfStoreNode('Literal', 'x', { language: 'de' });
 

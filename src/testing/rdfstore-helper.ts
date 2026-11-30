@@ -20,11 +20,21 @@ export const RDFSTORE_INTEGRATION_TIMEOUT_MS = 10_000;
 /**
  * The RdfStoreNodeExtra type.
  *
- * It holds the further properties of an rdfstore node of the given type (besides type and value).
+ * It holds the further properties of an rdfstore node of the given type (besides type and value),
+ * required as in rdfstore (e.g. the bnodeId of blank nodes).
  */
-export type RdfStoreNodeExtra<T extends RdfStoreNode['interfaceName']> = Partial<
-    Omit<Extract<RdfStoreNode, { interfaceName: T }>, 'interfaceName' | 'nominalValue'>
+export type RdfStoreNodeExtra<T extends RdfStoreNode['interfaceName']> = Omit<
+    Extract<RdfStoreNode, { interfaceName: T }>,
+    'interfaceName' | 'nominalValue'
 >;
+
+/**
+ * The RdfStoreNodeExtraArgs type.
+ *
+ * It holds the extra argument of `createRdfStoreNode`: optional if the node type has no required properties.
+ */
+type RdfStoreNodeExtraArgs<T extends RdfStoreNode['interfaceName']> =
+    object extends RdfStoreNodeExtra<T> ? [extra?: RdfStoreNodeExtra<T>] : [extra: RdfStoreNodeExtra<T>];
 
 /**
  * The MockRdfstoreOptions interface.
@@ -63,7 +73,7 @@ export interface MockRdfstoreOptions {
  * @returns {Promise<T>} The promise.
  */
 function settle<T>(error: unknown, value: T): Promise<T> {
-    // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- the mocks reject with any value, as an import can
+    // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- the mocks also reject with non-Error values to test the fallback messages
     return error == null ? Promise.resolve(value) : Promise.reject(error);
 }
 
@@ -117,13 +127,13 @@ export function createMockRdfstore(options: MockRdfstoreOptions = {}): { rdfstor
  *
  * @param {T} interfaceName The type of the node.
  * @param {string} nominalValue The value of the node.
- * @param {RdfStoreNodeExtra<T>} [extra] Optional further properties of the type (e.g. bnodeId, language, datatype).
+ * @param {RdfStoreNodeExtra<T>} [extra] Further properties of the type (bnodeId required; language, datatype optional).
  * @returns {Extract<RdfStoreNode, { interfaceName: T }>} The node.
  */
 export function createRdfStoreNode<T extends RdfStoreNode['interfaceName']>(
     interfaceName: T,
     nominalValue: string,
-    extra: RdfStoreNodeExtra<T> = {}
+    ...[extra]: RdfStoreNodeExtraArgs<T>
 ): Extract<RdfStoreNode, { interfaceName: T }> {
     return { interfaceName, nominalValue, ...extra } as Extract<RdfStoreNode, { interfaceName: T }>;
 }
