@@ -4160,7 +4160,7 @@ __metadata:
     ngx-json-viewer: "npm:^3.2.1"
     playwright: "npm:^1.65.1"
     prettier: "npm:^3.10.1"
-    rdfstore: "webern-unibas-ch/rdfstore-js#v0.9.18-alpha.24"
+    rdfstore: "webern-unibas-ch/rdfstore-js#v0.9.18-alpha.26"
     rxjs: "npm:~7.8.2"
     stream: "npm:^0.0.3"
     tslib: "npm:^2.9.1"
@@ -8737,13 +8737,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rdfstore@webern-unibas-ch/rdfstore-js#v0.9.18-alpha.24":
-  version: 0.9.18-alpha.24
-  resolution: "rdfstore@https://github.com/webern-unibas-ch/rdfstore-js.git#commit=5533f646b02b895b26d4fafbcb2f1d125041334d"
+"rdfstore@webern-unibas-ch/rdfstore-js#v0.9.18-alpha.26":
+  version: 0.9.18-alpha.26
+  resolution: "rdfstore@https://github.com/webern-unibas-ch/rdfstore-js.git#commit=8bfb4ba829a002f4244b930c0be62a1e53b5b4cb"
   dependencies:
     jsonld: "npm:^9.0.0"
     n3: "npm:^2.13.0"
-  checksum: 10c0/eecfc035fc197e57e3e7ffe4dcc8792184ec49e362b9aa8f7ac502eebd7aac7a7d94679d2f053bc0077187772b82b9fbfc158eee56697d3b96d3f2afd337eb70
+  checksum: 10c0/81ef281520f51474160e61285e2016cdc15aaa4d6ca88d09e5efc16f946277463688781add3ed16fb5aa7b9e8c24fbeb0bbbfd67347fe12f13eabcf2f0028e89
   languageName: node
   linkType: hard
 
