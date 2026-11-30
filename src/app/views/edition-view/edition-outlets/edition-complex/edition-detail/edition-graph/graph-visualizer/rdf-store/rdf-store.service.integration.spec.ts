@@ -97,14 +97,20 @@ describe(
         });
 
         describe('#_importRdfstore()', () => {
-            it('... should import the rdfstore module with a `create` function', async () => {
+            it('... should import the rdfstore module with a `promises.create` function', async () => {
                 const rdfstore = await service['_importRdfstore']();
 
-                expectToBe(typeof rdfstore.create, 'function');
+                expectToBe(typeof rdfstore.promises.create, 'function');
             });
         });
 
         describe('#construct()', () => {
+            it('... should construct an empty array for a query without matches', async () => {
+                const quads = await service.construct(TURTLE, `${PREFIXES}\nCONSTRUCT WHERE { ?s ex:missing ?o }`);
+
+                expectToEqual(quads, []);
+            });
+
             it('... should construct the same quads as parsed by n3 from the turtle data', async () => {
                 const quads = await service.construct(TURTLE, 'CONSTRUCT WHERE { ?s ?p ?o }');
 
